@@ -1,6 +1,7 @@
 from selene import browser, be, have, command
 import os
 from time import sleep
+from pathlib import Path
 
 def test_registration_form(open_browser):
     browser.element('#firstName').type('ilyas')
@@ -15,7 +16,7 @@ def test_registration_form(open_browser):
     browser.element('#subjectsInput').type('hindi').press_enter()
     browser.element('[for="hobbies-checkbox-1"]').click()
     browser.element('[for="hobbies-checkbox-3"]').click()
-    browser.element('#uploadPicture').send_keys(r'C:\Users\ilyas\PycharmProjects\qa_guru_python_hw_urok_5\photo.jpg')
+    browser.element('#uploadPicture').set_value(os.path.abspath('photo.jpg'))
     browser.element('#currentAddress').type('example street')
 
     browser.element('#state').perform(command.js.scroll_into_view)
